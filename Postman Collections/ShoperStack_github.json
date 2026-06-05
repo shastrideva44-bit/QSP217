@@ -1,0 +1,1096 @@
+{
+	"info": {
+		"_postman_id": "33cd3b10-467a-4ea7-b063-7f0172507332",
+		"name": "Shopper",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "CreateLogin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "8196e572-7b89-4002-bc1e-b3e2a9cebcee",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									"//pm.test(\"Your test name\", function () {\r",
+									"  //  var jsonData = pm.response.json();\r",
+									"   // pm.expect(jsonData.data.email).to.eql(pm.globals.get(\"Global_Email\"));\r",
+									"//});\r",
+									"pm.test(\"Your Emailadress\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.email).to.eql(pm.environment.get(\"Email\"));\r",
+									"});\r",
+									"/* body = JSON.parse(responseBody)\r",
+									"console.log(body); */\r",
+									"\r",
+									"body = JSON.parse(responseBody)\r",
+									"pm.environment.set(\"shopperId\",body.data.userId);\r",
+									"pm.environment.set(\"Shopper_TOKEN\",body.data.jwtToken);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "e84a0774-96fe-4742-9196-eb0d68c65f73",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"{{Email}}\",\r\n  \"password\": \"{{Shopper_password}}\",\r\n  \"role\": \"SHOPPER\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/users/login"
+					},
+					"response": []
+				}
+			],
+			"id": "30445cb7-7062-4f71-bee4-be547e67650d"
+		},
+		{
+			"name": "view product",
+			"item": [
+				{
+					"name": "ViewDefaultProduct",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "8d009699-85ec-486f-b889-7abe2fd88bfb",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									"body = JSON.parse(responseBody);\r",
+									"pm.environment.set(\"productId\",body.data[26].productId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "9c500243-da45-4203-b551-ea8b461f291e",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/products/alpha"
+					},
+					"response": []
+				}
+			],
+			"id": "cfb9b9e5-6741-4882-9f65-3517c233cf82"
+		},
+		{
+			"name": "Wishlist",
+			"item": [
+				{
+					"name": "CreateWishlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "cd3e8e9b-205f-4f71-9b15-1e05119f121c",
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"Created\");\r",
+									"});\r",
+									"pm.test(\"Your test name\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.productId).to.eql(pm.environment.get(\"productId\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "e25af362-f368-41d1-8081-b2a60ad68638",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{Shopper_TOKEN}}"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"productId\": {{productId}},\r\n  \"quantity\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/wishlist"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteWishlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "db00e64d-a04f-440a-b2e2-2860c3c7a90f",
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"No Content\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "40581838-7c63-4ed4-8987-918b790c015a",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{Shopper_TOKEN}}"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/wishlist/{{productId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "GetProductFromWishlist",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "2c7f8f48-a3bc-4212-8844-fd4b998a0a87",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "19a428a4-86ae-4e38-846e-4a9db601b778",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{Shopper_TOKEN}}"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/wishlist"
+					},
+					"response": []
+				}
+			],
+			"id": "0632834b-eb05-4490-8b2e-0288dfa52be0"
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "AddProductToCart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "6aa1ccfd-6ac6-4e15-b4e8-e7f80ef9367c",
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"Created\");\r",
+									"});\r",
+									"pm.test(\"Your test name\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.productId).to.eql(pm.environment.get(\"productId\"));\r",
+									"});\r",
+									"body = JSON.parse(responseBody);\r",
+									"pm.environment.set(\"itemId\", body.data.itemId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "de14641b-4334-43aa-a342-92dce7fe6f60",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"productId\": {{productId}},\r\n  \"quantity\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/carts"
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "fe07a0dc-9ba5-4a14-a833-d21cb3157296",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "3f6ebb65-a3b1-4f89-b525-f4470287072b",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{productId}}/carts"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateProductCart",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "55a98991-f47d-40e2-88b0-ae1e94f8ca84",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									"pm.test(\"product quantity\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.quantity).to.eql(5);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "52a8ba62-56e7-4f9d-b51a-d16111fe2ff9",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"productId\": {{productId}},\r\n  \"quantity\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/carts/{{itemId}}"
+					},
+					"response": []
+				}
+			],
+			"id": "3c39c521-369f-441c-9253-50cf558211cb",
+			"auth": {
+				"type": "bearer",
+				"bearer": {
+					"token": "{{Shopper_TOKEN}}"
+				}
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f8761b30-8f6e-420a-8ed2-e1ad2cb19733",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "ea7ffade-d5da-40bc-890c-c4ef6ce9381e",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Address",
+			"item": [
+				{
+					"name": "createAddress",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "39e44c86-969a-4fd0-8f66-12f934cc19d8",
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"Created\");\r",
+									"});\r",
+									"body = JSON.parse(responseBody);\r",
+									"pm.environment.set(\"addressId\", body.data.addressId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "14bdfa2d-c4a0-44cf-a1fe-cf27d5d9462b",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"addressId\": 0,\r\n  \"buildingInfo\": \"1625\",\r\n  \"city\": \"banglore\",\r\n  \"country\": \"INDIA\",\r\n  \"landmark\": \"Temple\",\r\n  \"name\": \"DS\",\r\n  \"phone\": \"74888409903\",\r\n  \"pincode\": \"560010\",\r\n  \"state\": \"Maharstra\",\r\n  \"streetInfo\": \"Krishna\",\r\n  \"type\": \"Home\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/address"
+					},
+					"response": []
+				},
+				{
+					"name": "Get_particular_address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "5351f751-489d-4c95-bdf1-924a4772f549",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "cc0727cb-6fd8-4db3-8fc8-d2ed0fe948cd",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/address/{{addressId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateAddress",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "c48ddf15-d3fb-4b20-9018-63f55d8b3ce1",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									"\r",
+									"pm.environment.set(\"streetInfo\", \"Krishna_Rukmani\");\r",
+									"\r",
+									"pm.test(\"Your streetInfo\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.streetInfo).to.eql(pm.environment.get(\"streetInfo\"))});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "4965b7b9-f7ca-43c8-991d-bcdb5cee7028",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "{{Shopper_TOKEN}}"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"addressId\": 0,\r\n  \"buildingInfo\": \"1625\",\r\n  \"city\": \"banglore\",\r\n  \"country\": \"INDIA\",\r\n  \"landmark\": \"Temple\",\r\n  \"name\": \"DS\",\r\n  \"phone\": \"74888409903\",\r\n  \"pincode\": \"560010\",\r\n  \"state\": \"Maharstra\",\r\n  \"streetInfo\": \"Krishna_Rukmani\",\r\n  \"type\": \"Home\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/address/{{addressId}}"
+					},
+					"response": []
+				}
+			],
+			"id": "480f9c4a-679a-437f-9ac1-21ea786ed387",
+			"auth": {
+				"type": "bearer",
+				"bearer": {
+					"token": "{{Shopper_TOKEN}}"
+				}
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "526326e6-998c-4b1a-bbb0-8553c31e39be",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "2b150ffe-8e54-41b4-9edd-3254deadfb28",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "orderPlaced",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "97a159d9-70f1-4610-bc0a-b0f688181729",
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"Created\");\r",
+									"});\r",
+									"body = JSON.parse(responseBody);\r",
+									"pm.environment.set(\"orderId\", body.data.orderId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "3ee059ce-bd00-4144-9be2-97dcfbf1b6b8",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"address\": {\r\n    \"addressId\": {{addressId}},\r\n    \"buildingInfo\": \"string\",\r\n    \"city\": \"string\",\r\n    \"country\": \"string\",\r\n    \"landmark\": \"string\",\r\n    \"name\": \"string\",\r\n    \"phone\": \"string\",\r\n    \"pincode\": \"string\",\r\n    \"state\": \"string\",\r\n    \"streetInfo\": \"string\",\r\n    \"type\": \"string\"\r\n  },\r\n  \"paymentMode\": \"COD\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "OrderHistory",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "9e60250a-012b-4f15-bc6a-986e2fe0bc0d",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "6f1b3fb5-5a06-4827-bec5-58992d06c6e7",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/orders"
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateOrderStatus",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "1a89abee-2449-4957-89ae-114e3eef30ba",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});\r",
+									"pm.test(\"Your test name\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.data.orderStatus).to.eql(\"DELIVERED\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "72ef76df-dd35-41e7-9e2b-fc23e6e89e10",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Shopper_URL}}/shoppers/{{shopperId}}/orders/{{orderId}}?status=DELIVERED",
+							"host": [
+								"{{Shopper_URL}}"
+							],
+							"path": [
+								"shoppers",
+								"{{shopperId}}",
+								"orders",
+								"{{orderId}}"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "DELIVERED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate_nvoice",
+					"id": "0fdb1e60-49da-45b6-9279-046664c12d0d",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/orders/{{orderId}}/invoice"
+					},
+					"response": []
+				}
+			],
+			"id": "d8c74623-de57-4af7-9f72-7b9f99ad8111",
+			"auth": {
+				"type": "bearer",
+				"bearer": {
+					"token": "{{Shopper_TOKEN}}"
+				}
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "308f686c-88d7-47d1-80d6-0e2dce6d008d",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "50aae7dd-d316-4ebf-9d0e-bf8fedc0b47f",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Review",
+			"item": [
+				{
+					"name": "AddReview",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "bb1453f5-377c-4c69-921d-505d0c37789a",
+								"exec": [
+									"\r",
+									"body = JSON.parse(responseBody);\r",
+									"pm.environment.set(\"reviewId\",body.data.reviewId);\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "3ee53095-1ad5-46ae-b65d-d4b6b9e6150a",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n  {\r\n  \"description\": \"touchy,smooth and handy and large storage\",\r\n  \"heading\": \"Beautiful mobile\",\r\n  \"rating\": 4,\r\n  \"shopperId\": {{shopperId}},\r\n  \"shopperName\": \"Devashish Shastri\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Shopper_URL}}/reviews?productId={{productId}}",
+							"host": [
+								"{{Shopper_URL}}"
+							],
+							"path": [
+								"reviews"
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getReview",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "418ee062-2da2-485f-9bb5-5bc4367d0e47",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "43e1036f-9c9a-445e-8c7f-992fea939cf2",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{Shopper_URL}}/reviews/{{productId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "updateReview",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "ff82558d-1ac7-4349-ad95-328f256493a9",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "b2bf02e1-08c6-4400-a4ee-423d92e56821",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n \"description\": \"Best and Handy and Fast Delivery\",\r\n  \"heading\": \"Better than iphone mobile\",\r\n  \"rating\": 4.5,\r\n  \"shopperId\": {{shopperId}},\r\n  \"shopperName\": \"Devashish Shastri\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{Shopper_URL}}/reviews/{{reviewId}}?productId={{productId}}",
+							"host": [
+								"{{Shopper_URL}}"
+							],
+							"path": [
+								"reviews",
+								"{{reviewId}}"
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteReview",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "6cd7d6bc-d94f-41e2-a486-4fcab2ee91e0",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "f9d14cf5-342a-4d15-8820-a763d3d59e15",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{Shopper_URL}}/reviews/{{reviewId}}?productId={{productId}}",
+							"host": [
+								"{{Shopper_URL}}"
+							],
+							"path": [
+								"reviews",
+								"{{reviewId}}"
+							],
+							"query": [
+								{
+									"key": "productId",
+									"value": "{{productId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"id": "867ec1de-c9be-4b37-859f-93f8cfea0f47",
+			"auth": {
+				"type": "bearer",
+				"bearer": {
+					"token": "{{Shopper_TOKEN}}"
+				}
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "ac74a548-4797-470b-838e-85293aedeeaf",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "9ef0733d-4b31-48cf-8be0-12da5cce369b",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "DeletedRequest",
+			"item": [
+				{
+					"name": "DeleteAddress",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "fa15af79-24fb-449b-8699-320a90e22ab1",
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"No Content\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "e9d96648-730e-4baf-98aa-dc983323123f",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/address/{{addressId}}"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteProduct",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"id": "183fba43-843b-40d7-9c9f-2d592fd04737",
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"pm.test(\"Status code name has string\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"id": "868dfb74-0206-4a19-b9cd-30f5606bc21a",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{Shopper_URL}}/shoppers/{{shopperId}}/carts/{{productId}}"
+					},
+					"response": []
+				}
+			],
+			"id": "ba3bd01c-5cc2-41df-b6f7-30839e8b4dd2",
+			"auth": {
+				"type": "bearer",
+				"bearer": {
+					"token": "{{Shopper_TOKEN}}"
+				}
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "8348feda-17d5-420a-9725-64b430311743",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "be28e5d8-8140-48a5-b227-e3bd9e0da3cf",
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	]
+}
